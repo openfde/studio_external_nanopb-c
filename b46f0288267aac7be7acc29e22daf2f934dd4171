@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf60532_a4683648",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-04-20T22:16:42Z",
+      "side": 1,
+      "message": "make a cc_defaults to contain all the common settings",
+      "revId": "b46f0288267aac7be7acc29e22daf2f934dd4171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "918869bc_72bc9621",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2017-04-20T22:16:42Z",
+      "side": 1,
+      "message": "it looks like we need to support in Soong to use this as well",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "b46f0288267aac7be7acc29e22daf2f934dd4171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
