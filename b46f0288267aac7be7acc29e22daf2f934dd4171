@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "6813a46c_2c52fc8d",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-04-20T22:31:44Z",
+      "side": 1,
+      "message": "What do you mean?",
+      "parentUuid": "918869bc_72bc9621",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "b46f0288267aac7be7acc29e22daf2f934dd4171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8193127a_3eb07a36",
         "filename": "Android.bp",
         "patchSetId": 1
