@@ -54,6 +54,8 @@ LOCAL_CFLAGS := $(IGNORED_WARNINGS) -DPB_ENABLE_MALLOC
 
 LOCAL_SDK_VERSION := 19
 
+EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+
 include $(BUILD_STATIC_LIBRARY)
 
 # =======================================================
