@@ -98,6 +98,24 @@
       "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c664b0f2_93f9aa2f",
+        "filename": "tools/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2018-07-24T22:26:34Z",
+      "side": 1,
+      "message": "I merged them wrong somehow... Now it should be resolved.",
+      "parentUuid": "41a3835e_1e7a1582",
+      "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
