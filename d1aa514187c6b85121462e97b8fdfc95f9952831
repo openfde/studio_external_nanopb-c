@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7163e423_d8ddb2fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2018-07-24T21:14:13Z",
+      "side": 1,
+      "message": "Specify where did you get the source when updating external/",
+      "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e7afb0_f5175fe6",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2018-07-24T21:14:13Z",
+      "side": 1,
+      "message": "Use space",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a3835e_1e7a1582",
+        "filename": "tools/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2018-07-24T21:14:13Z",
+      "side": 1,
+      "message": "Delete this file\n\nerror: external/nanopb-c/tools/Android.bp:17:1: module \"libprotobuf-c-nano-defaults\" already defined\nexternal/nanopb-c/Android.bp:17:1 \u003c-- previous definition here\nerror: external/nanopb-c/tools/Android.bp:33:1: module \"libprotobuf-c-nano\" already defined\nexternal/nanopb-c/Android.bp:34:1 \u003c-- previous definition here\nerror: external/nanopb-c/tools/Android.bp:39:1: module \"libprotobuf-c-nano-enable_malloc\" already defined\nexternal/nanopb-c/Android.bp:40:1 \u003c-- previous definition here",
+      "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
