@@ -25,6 +25,7 @@ cc_defaults {
     srcs: [
         "pb_decode.c",
         "pb_encode.c",
+	"pb_common.c"
     ],
     sdk_version: "19",
     export_include_dirs: ["."],
