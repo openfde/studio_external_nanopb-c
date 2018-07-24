@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac5d9e20_4d2c384f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1219061
+      },
+      "writtenOn": "2018-07-24T22:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7163e423_d8ddb2fb",
+      "revId": "d1aa514187c6b85121462e97b8fdfc95f9952831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15e7afb0_f5175fe6",
         "filename": "Android.bp",
         "patchSetId": 1
