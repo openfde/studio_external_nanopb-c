@@ -1,5 +1,5 @@
 URL: http://koti.kapsi.fi/jpa/nanopb/
-Version: 2.8.0
+Version: 0.3.9.1
 License: zlib
 Description: "nanopb-c: A plugin for Google Protobuf compiler that generates C code"
 
