@@ -1,0 +1,11 @@
+Code-Review+2: Sen Jiang <senj@google.com>
+Code-Review+2: Elliott Hughes <enh@google.com>
+Code-Review+2: Haibo Huang <hhb@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Yu Shan <shanyu@google.com>
+Autosubmit+1: Yu Shan <shanyu@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 27 Jul 2018 17:39:46 +0000
+Reviewed-on: https://android-review.googlesource.com/721170
+Project: platform/external/nanopb-c
+Branch: refs/heads/master
