@@ -1,0 +1,10 @@
+Code-Review+2: Christopher Ferris <cferris@google.com>
+Code-Review+2: Yu Shan <shanyu@google.com>
+Presubmit-Ready+1: Christopher Ferris <cferris@google.com>
+Build-Cop-Override+1: Christopher Ferris <cferris@google.com>
+Verified+1: Christopher Ferris <cferris@google.com>
+Submitted-by: Christopher Ferris <cferris@google.com>
+Submitted-at: Fri, 27 Jul 2018 19:38:20 +0000
+Reviewed-on: https://android-review.googlesource.com/722885
+Project: platform/external/nanopb-c
+Branch: refs/heads/master
