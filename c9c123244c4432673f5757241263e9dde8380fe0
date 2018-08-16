@@ -1,0 +1,8 @@
+Code-Review+2: Sen Jiang <senj@google.com>
+Verified+1: Yu Shan <shanyu@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Yu Shan <shanyu@google.com>
+Submitted-at: Thu, 16 Aug 2018 23:24:36 +0000
+Reviewed-on: https://android-review.googlesource.com/733628
+Project: platform/external/nanopb-c
+Branch: refs/heads/master
