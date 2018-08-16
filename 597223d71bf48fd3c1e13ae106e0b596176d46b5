@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2721b8fe_835dcd92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1079733
+      },
+      "writtenOn": "2018-08-16T22:44:07Z",
+      "side": 1,
+      "message": "Since this is a cherrypick, you should use -x when you cherrypick the change so that it\u0027s indicated in the commit message.",
+      "revId": "597223d71bf48fd3c1e13ae106e0b596176d46b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
