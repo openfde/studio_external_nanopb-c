@@ -14,6 +14,17 @@
 //
 //
 
+package {
+    default_applicable_licenses: ["external_nanopb-c_license"],
+}
+
+license {
+    name: "external_nanopb-c_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-BSD","SPDX-license-identifier-MIT","SPDX-license-identifier-Zlib","legacy_unencumbered"],
+    license_text: ["LICENSE.txt","NOTICE"],
+}
+
 cc_defaults {
     name: "libprotobuf-c-nano-defaults",
     cflags: [
