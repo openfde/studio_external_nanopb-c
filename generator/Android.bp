@@ -1,3 +1,11 @@
+package {
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // the below license kinds from "external_nanopb-c_license":
+    //   SPDX-license-identifier-BSD
+    //   SPDX-license-identifier-MIT
+    default_applicable_licenses: ["external_nanopb-c_license"],
+}
+
 python_binary_host {
    name: "protoc-gen-nanopb",
    main: "nanopb_generator.py",
