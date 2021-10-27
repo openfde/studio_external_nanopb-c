@@ -23,7 +23,12 @@ int main()
     {
         subdir_SubdirMessage foo = subdir_SubdirMessage_init_default;
         TEST(foo.foo == 15);
+<<<<<<< HEAD   (75930f [LSC] Add LOCAL_LICENSE_KINDS to external/nanopb-c am: 9f40c)
         /* TEST(subdir_OneofMessage_size == 27); */ /* TODO: Issue #172 */
+=======
+        TEST(subdir_OneofMessage_size >= 27); /* Note: not perfectly accurate due to issue 172 */
+        TEST(subdir_OneofMessage_size <= 30);
+>>>>>>> BRANCH (3626b5 Publishing nanopb-0.3.9.2)
     }
     
     return status;

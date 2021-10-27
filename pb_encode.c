@@ -232,7 +232,11 @@ static bool pb_check_proto3_default_value(const pb_field_t *field, const void *p
         /* Oneof fields */
         return *(const pb_size_t*)pSize == 0;
     }
+<<<<<<< HEAD   (75930f [LSC] Add LOCAL_LICENSE_KINDS to external/nanopb-c am: 9f40c)
     else if (PB_HTYPE(type) == PB_HTYPE_OPTIONAL && field->size_offset)
+=======
+    else if (PB_HTYPE(type) == PB_HTYPE_OPTIONAL && field->size_offset != 0)
+>>>>>>> BRANCH (3626b5 Publishing nanopb-0.3.9.2)
     {
         /* Proto2 optional fields inside proto3 submessage */
         return *(const bool*)pSize == false;
