@@ -42,4 +42,15 @@ Edward Z. Yang <ezyang@mit.edu>
 Robbie Shade <rjshade@google.com>
 Andrew Ballinger <andrewballinger@stratisopt.com>
 Hamina, Juha-Pekka <Juha-Pekka.Hamina@nordicsemi.no>
+<<<<<<< HEAD   (75930f [LSC] Add LOCAL_LICENSE_KINDS to external/nanopb-c am: 9f40c)
 
+=======
+Jason Bishop <jason.bishop@bigassfans.com>
+matejcik <ja@matejcik.cz>
+Tobias Müller <Tobias_Mueller@twam.info>
+Jari Vetoniemi <mailroxas@gmail.com>
+Gabriel Staples <ercaguy@gmail.com>
+Amarnath <amarnath.h.96@gmail.com>
+Michal Rostecki <mrostecki@suse.de>
+Pei Wang <wangpei10@baidu.com>
+>>>>>>> BRANCH (3626b5 Publishing nanopb-0.3.9.2)

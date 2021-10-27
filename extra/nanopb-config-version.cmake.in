@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (75930f [LSC] Add LOCAL_LICENSE_KINDS to external/nanopb-c am: 9f40c)
 set(PACKAGE_VERSION "@nanopb_VERSION@")
 
 # Check whether the requested PACKAGE_FIND_VERSION is compatible
@@ -9,3 +10,16 @@ else()
         set(PACKAGE_VERSION_EXACT TRUE)
     endif()
 endif()
+=======
+set(PACKAGE_VERSION "@nanopb_VERSION@")
+
+# Check whether the requested PACKAGE_FIND_VERSION is compatible
+if("${PACKAGE_VERSION}" VERSION_LESS "${PACKAGE_FIND_VERSION}")
+    set(PACKAGE_VERSION_COMPATIBLE FALSE)
+else()
+    set(PACKAGE_VERSION_COMPATIBLE TRUE)
+    if ("${PACKAGE_VERSION}" VERSION_EQUAL "${PACKAGE_FIND_VERSION}")
+        set(PACKAGE_VERSION_EXACT TRUE)
+    endif()
+endif()
+>>>>>>> BRANCH (3626b5 Publishing nanopb-0.3.9.2)

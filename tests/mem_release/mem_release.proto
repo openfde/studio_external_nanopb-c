@@ -33,3 +33,12 @@ message OneofMessage
     }
     required int32 last = 4;
 }
+<<<<<<< HEAD   (75930f [LSC] Add LOCAL_LICENSE_KINDS to external/nanopb-c am: 9f40c)
+=======
+
+message RepeatedMessage
+{
+    required int32 first = 1;
+    repeated SubMessage subs = 2;
+}
+>>>>>>> BRANCH (3626b5 Publishing nanopb-0.3.9.2)
