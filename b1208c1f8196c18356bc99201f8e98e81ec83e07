@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61491380_32139ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2021-12-06T07:27:01Z",
+      "side": 1,
+      "message": "The Windows Game SDK failure doesn\u0027t seem to be related to this CL.",
+      "revId": "b1208c1f8196c18356bc99201f8e98e81ec83e07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
