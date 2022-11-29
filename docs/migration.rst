@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 =====================================
 Nanopb: Migration from older versions
 =====================================
@@ -351,3 +352,5 @@ the old functions. Recommended action is to replace any calls with the newer
 **Error indications:** Compiler warning: implicit declaration of function
 *pb_enc_string*, *pb_enc_varint, *pb_enc_submessage* or similar.
 
+=======
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

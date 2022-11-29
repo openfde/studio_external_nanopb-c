@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 =====================
 Nanopb: API reference
 =====================
@@ -782,3 +783,5 @@ Close the substream created with `pb_make_string_substream`_. ::
 
 This function copies back the state from the substream to the parent stream.
 It must be called after done with the substream.
+=======
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

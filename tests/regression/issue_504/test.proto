@@ -4,6 +4,7 @@ import "nanopb.proto";
 
 message MyMessage
 {
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
     SubMessage submessage = 1;
 }
 
@@ -11,3 +12,18 @@ message SubMessage
 {
     string somestring = 1 [(nanopb).type = FT_POINTER];
 }
+=======
+    SubMessage submessage = 1 [(nanopb).proto3_singular_msgs = true];
+}
+
+message SubMessage
+{
+    string somestring = 1 [(nanopb).type = FT_POINTER];
+    SubMessage2 submsg2 = 2 [(nanopb).type = FT_POINTER];
+}
+
+message SubMessage2
+{
+    uint32 foo = 1;
+}
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

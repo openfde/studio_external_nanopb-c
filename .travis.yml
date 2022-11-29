@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 # Travis CI has no ability to handle 3 langauges (c, c++, python)
 # and it overrides $CC/$CXX if language is set to c/c++ (only one, not both).
 #
@@ -59,3 +60,5 @@ install:
 script:
     - pushd generator/proto && make && popd
     - pushd tests && scons CC=$CC CXX=$CXX && popd
+=======
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

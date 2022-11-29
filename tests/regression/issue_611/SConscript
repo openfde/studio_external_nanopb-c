@@ -4,5 +4,9 @@
 Import("env")
 
 env.NanopbProto("uenum.proto")
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 env.Match(["uenum.pb.c", "uenum.expected"])
+=======
+env.Match(["uenum.pb.h", "uenum.expected"])
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)
 env.Object("uenum.pb.c")

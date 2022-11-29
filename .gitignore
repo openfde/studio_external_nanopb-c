@@ -27,4 +27,9 @@ examples/using_union_messages/decode
 examples/using_union_messages/encode
 generator/nanopb_pb2.pyc
 !generator-bin/**/*
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 
+=======
+bazel-*
+extra/poetry/build
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

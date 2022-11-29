@@ -21,7 +21,11 @@
 #
 #   NANOPB_GENERATE_CPP_APPEND_PATH - By default -I will be passed to protoc
 #                                     for each directory where a proto file is referenced.
+#                                     This causes all output files to go directly
+#                                     under build directory, instead of mirroring
+#                                     relative paths of source directories.
 #                                     Set to FALSE if you want to disable this behaviour.
+#   PROTOC_OPTIONS           - Pass options to protoc executable 
 #
 # Defines the following variables:
 #
@@ -146,10 +150,10 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
 
   list(REMOVE_DUPLICATES _nanopb_include_path)
 
-  set(GENERATOR_PATH ${CMAKE_BINARY_DIR}/nanopb/generator)
+  set(GENERATOR_PATH ${CMAKE_CURRENT_BINARY_DIR}/nanopb/generator)
 
   set(NANOPB_GENERATOR_EXECUTABLE ${GENERATOR_PATH}/nanopb_generator.py)
-  if (WIN32)
+  if (CMAKE_HOST_WIN32)
     set(NANOPB_GENERATOR_PLUGIN ${GENERATOR_PATH}/protoc-gen-nanopb.bat)
   else()
     set(NANOPB_GENERATOR_PLUGIN ${GENERATOR_PATH}/protoc-gen-nanopb)
@@ -157,10 +161,9 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
 
   set(GENERATOR_CORE_DIR ${GENERATOR_PATH}/proto)
   set(GENERATOR_CORE_SRC
-      ${GENERATOR_CORE_DIR}/nanopb.proto
-      ${GENERATOR_CORE_DIR}/plugin.proto)
+      ${GENERATOR_CORE_DIR}/nanopb.proto)
 
-  # Treat the source diretory as immutable.
+  # Treat the source directory as immutable.
   #
   # Copy the generator directory to the build directory before
   # compiling python and proto files.  Fixes issues when using the
@@ -194,8 +197,8 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
   endif()
   foreach(FIL ${NANOPB_GENERATE_CPP_UNPARSED_ARGUMENTS})
     get_filename_component(ABS_FIL ${FIL} ABSOLUTE)
-    get_filename_component(FIL_WE ${FIL} NAME_WE)
-    get_filename_component(FIL_DIR ${FIL} PATH)
+    get_filename_component(FIL_WE ${FIL} NAME_WLE)
+    get_filename_component(FIL_DIR ${ABS_FIL} PATH)
     set(FIL_PATH_REL)
     if(ABS_ROOT)
       # Check that the file is under the given "RELPATH"
@@ -217,15 +220,15 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
     set(NANOPB_OPTIONS_DIRS)
 
     # If there an options file in the same working directory, set it as a dependency
-    set(NANOPB_OPTIONS_FILE ${FIL_DIR}/${FIL_WE}.options)
-    if(EXISTS ${NANOPB_OPTIONS_FILE})
+    get_filename_component(ABS_OPT_FIL ${FIL_DIR}/${FIL_WE}.options ABSOLUTE)
+    if(EXISTS ${ABS_OPT_FIL})
         # Get directory as lookups for dependency options fail if an options
         # file is used. The options is still set as a dependency of the
         # generated source and header.
-        get_filename_component(options_dir ${NANOPB_OPTIONS_FILE} DIRECTORY)
+        get_filename_component(options_dir ${ABS_OPT_FIL} DIRECTORY)
         list(APPEND NANOPB_OPTIONS_DIRS ${options_dir})
     else()
-        set(NANOPB_OPTIONS_FILE)
+        set(ABS_OPT_FIL)
     endif()
 
     # If the dependencies are options files, we need to pass the directories
@@ -250,6 +253,19 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
         set(NANOPB_PLUGIN_OPTIONS "${NANOPB_PLUGIN_OPTIONS} ${NANOPB_OPTIONS}")
     endif()
 
+    # based on the version of protoc it might be necessary to add "/${FIL_PATH_REL}" currently dealt with in #516
+    set(NANOPB_OUT "${CMAKE_CURRENT_BINARY_DIR}")
+
+    # We need to pass the path to the option files to the nanopb plugin. There are two ways to do it.
+    # - An older hacky one using ':' as option separator in protoc args preventing the ':' to be used in path.
+    # - Or a newer one, using --nanopb_opt which requires a version of protoc >= 3.6
+    # Since nanopb 0.4.6, --nanopb_opt is the default.
+    if(DEFINED NANOPB_PROTOC_OLDER_THAN_3_6_0)
+      set(NANOPB_OPT_STRING "--nanopb_out=${NANOPB_PLUGIN_OPTIONS}:${NANOPB_OUT}")
+    else()
+      set(NANOPB_OPT_STRING "--nanopb_opt=${NANOPB_PLUGIN_OPTIONS}" "--nanopb_out=${NANOPB_OUT}")
+    endif()
+
     add_custom_command(
       OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/${FIL_PATH_REL}/${FIL_WE}.pb.c"
              "${CMAKE_CURRENT_BINARY_DIR}/${FIL_PATH_REL}/${FIL_WE}.pb.h"
@@ -257,18 +273,29 @@ function(NANOPB_GENERATE_CPP SRCS HDRS)
       ARGS -I${GENERATOR_PATH} -I${GENERATOR_CORE_DIR}
            -I${CMAKE_CURRENT_BINARY_DIR} ${_nanopb_include_path}
            --plugin=protoc-gen-nanopb=${NANOPB_GENERATOR_PLUGIN}
-           "--nanopb_out=${NANOPB_PLUGIN_OPTIONS}:${CMAKE_CURRENT_BINARY_DIR}" ${ABS_FIL}
+           ${NANOPB_OPT_STRING}
+           ${PROTOC_OPTIONS}
+           ${ABS_FIL}
       DEPENDS ${ABS_FIL} ${GENERATOR_CORE_PYTHON_SRC}
-           ${NANOPB_OPTIONS_FILE} ${NANOPB_DEPENDS}
+           ${ABS_OPT_FIL} ${NANOPB_DEPENDS}
       COMMENT "Running C++ protocol buffer compiler using nanopb plugin on ${FIL}"
       VERBATIM )
 
   endforeach()
 
   set_source_files_properties(${${SRCS}} ${${HDRS}} PROPERTIES GENERATED TRUE)
-  set(${SRCS} ${${SRCS}} ${NANOPB_SRCS} PARENT_SCOPE)
-  set(${HDRS} ${${HDRS}} ${NANOPB_HDRS} PARENT_SCOPE)
 
+  if(NOT DEFINED NANOPB_GENERATE_CPP_STANDALONE)
+    set(NANOPB_GENERATE_CPP_STANDALONE TRUE)
+  endif()
+
+  if (NANOPB_GENERATE_CPP_STANDALONE)
+    set(${SRCS} ${${SRCS}} ${NANOPB_SRCS} PARENT_SCOPE)
+    set(${HDRS} ${${HDRS}} ${NANOPB_HDRS} PARENT_SCOPE)
+  else()
+    set(${SRCS} ${${SRCS}} PARENT_SCOPE)
+    set(${HDRS} ${${HDRS}} PARENT_SCOPE)
+  endif()
 endfunction()
 
 
@@ -293,6 +320,7 @@ endif()
 find_path(NANOPB_INCLUDE_DIRS
     pb.h
     PATHS ${NANOPB_SRC_ROOT_FOLDER}
+    NO_CMAKE_FIND_ROOT_PATH
 )
 mark_as_advanced(NANOPB_INCLUDE_DIRS)
 
@@ -303,13 +331,13 @@ list(APPEND _nanopb_srcs pb_decode.c pb_encode.c pb_common.c)
 list(APPEND _nanopb_hdrs pb_decode.h pb_encode.h pb_common.h pb.h)
 
 foreach(FIL ${_nanopb_srcs})
-  find_file(${FIL}__nano_pb_file NAMES ${FIL} PATHS ${NANOPB_SRC_ROOT_FOLDER} ${NANOPB_INCLUDE_DIRS})
+  find_file(${FIL}__nano_pb_file NAMES ${FIL} PATHS ${NANOPB_SRC_ROOT_FOLDER} ${NANOPB_INCLUDE_DIRS} NO_CMAKE_FIND_ROOT_PATH)
   list(APPEND NANOPB_SRCS "${${FIL}__nano_pb_file}")
   mark_as_advanced(${FIL}__nano_pb_file)
 endforeach()
 
 foreach(FIL ${_nanopb_hdrs})
-  find_file(${FIL}__nano_pb_file NAMES ${FIL} PATHS ${NANOPB_INCLUDE_DIRS})
+  find_file(${FIL}__nano_pb_file NAMES ${FIL} PATHS ${NANOPB_INCLUDE_DIRS} NO_CMAKE_FIND_ROOT_PATH)
   mark_as_advanced(${FIL}__nano_pb_file)
   list(APPEND NANOPB_HDRS "${${FIL}__nano_pb_file}")
 endforeach()
@@ -321,6 +349,8 @@ find_program(PROTOBUF_PROTOC_EXECUTABLE
     PATHS
     ${PROTOBUF_SRC_ROOT_FOLDER}/vsprojects/Release
     ${PROTOBUF_SRC_ROOT_FOLDER}/vsprojects/Debug
+    ${NANOPB_SRC_ROOT_FOLDER}/generator-bin
+    ${NANOPB_SRC_ROOT_FOLDER}/generator
 )
 mark_as_advanced(PROTOBUF_PROTOC_EXECUTABLE)
 
@@ -330,13 +360,12 @@ find_path(NANOPB_GENERATOR_SOURCE_DIR
     DOC "nanopb generator source"
     PATHS
     ${NANOPB_SRC_ROOT_FOLDER}/generator
+    NO_CMAKE_FIND_ROOT_PATH
 )
 mark_as_advanced(NANOPB_GENERATOR_SOURCE_DIR)
 
-find_package(PythonInterp REQUIRED)
-
 include(FindPackageHandleStandardArgs)
-FIND_PACKAGE_HANDLE_STANDARD_ARGS(NANOPB DEFAULT_MSG
+find_package_handle_standard_args(Nanopb DEFAULT_MSG
   NANOPB_INCLUDE_DIRS
   NANOPB_SRCS NANOPB_HDRS
   NANOPB_GENERATOR_SOURCE_DIR

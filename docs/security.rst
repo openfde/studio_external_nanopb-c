@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
 ======================
 Nanopb: Security model
 ======================
@@ -83,3 +84,5 @@ The following list is not comprehensive:
 5. If using *malloc()* support, some method of limiting memory use should be
    employed. This can be done by defining custom *pb_realloc()* function.
    Nanopb will properly detect and handle failed memory allocations.
+=======
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)

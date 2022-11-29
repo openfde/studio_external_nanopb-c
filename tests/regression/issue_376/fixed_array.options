@@ -1,1 +1,5 @@
 SubMessage.data fixed_count:true,max_count:8
+<<<<<<< HEAD   (cd9c9a Convert protoc-gen-nanopb to python 3)
+=======
+MainMessage.submsg proto3_singular_msgs:true
+>>>>>>> BRANCH (afc499 Publishing nanopb-0.4.6)
