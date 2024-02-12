@@ -71,6 +71,7 @@ cc_defaults {
     host_supported: true,
 }
 
+
 cc_library_static {
     name: "libprotobuf-c-nano",
     defaults: ["libprotobuf-c-nano-defaults"],
@@ -79,6 +80,7 @@ cc_library_static {
         "com.android.btservices",
     ],
     min_sdk_version: "30",
+    recovery_available: true,
 }
 
 cc_library_static {
