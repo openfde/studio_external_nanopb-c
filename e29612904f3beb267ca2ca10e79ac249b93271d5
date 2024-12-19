@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6af533_818787a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2024-12-19T17:07:16Z",
+      "side": 1,
+      "message": "I don\u0027t believe gRPC actually depends on nanopb. It depends on the official protobuf implementation in external/protobuf.",
+      "revId": "e29612904f3beb267ca2ca10e79ac249b93271d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
