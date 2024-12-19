@@ -16,6 +16,24 @@
       "message": "I don\u0027t believe gRPC actually depends on nanopb. It depends on the official protobuf implementation in external/protobuf.",
       "revId": "e29612904f3beb267ca2ca10e79ac249b93271d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990531df_1259413b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1907384
+      },
+      "writtenOn": "2024-12-19T19:33:26Z",
+      "side": 1,
+      "message": "Right. This change was based on android 15 branch. There is this difference.",
+      "parentUuid": "aa6af533_818787a5",
+      "revId": "e29612904f3beb267ca2ca10e79ac249b93271d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
