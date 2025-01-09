@@ -76,7 +76,7 @@ cc_library_static {
     defaults: ["libprotobuf-c-nano-defaults"],
     apex_available: [
         "//apex_available:platform",
-        "com.android.btservices",
+        "com.android.bt",
     ],
     min_sdk_version: "30",
 }
